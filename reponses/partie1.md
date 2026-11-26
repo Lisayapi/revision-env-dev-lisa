@@ -79,3 +79,14 @@ Après : `-rwxr-xr-x`
 Ce qui a changé : un `x` (exécution) est apparu dans chacun des trois groupes de droits :
 le propriétaire (`rwx`), le groupe (`r-x`) et les autres (`r-x`).
 Le premier caractère `-` indique que c'est un fichier ordinaire (un dossier aurait un `d`).
+
+### Droits : 3. Lecture de `-rw-r-x---  1  yao  dev  340  Nov 20 09:00  sauvegarde.sh`
+
+|                         | Lire | Modifier | Lancer |
+| ----------------------- | ---- | -------- | ------ |
+| Le propriétaire (yao)   | Oui  | Oui      | Non    |
+| Le groupe (dev)         | Oui  | Non      | Oui    |
+| Les autres              | Non  | Non      | Non    |
+
+Explication : `-` = fichier ordinaire, puis `rw-` pour le propriétaire (lire et modifier, mais pas lancer),
+`r-x` pour le groupe (lire et lancer, mais pas modifier) et `---` pour les autres (aucun droit).
