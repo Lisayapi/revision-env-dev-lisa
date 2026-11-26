@@ -62,4 +62,20 @@ Elle cherche le mot `ERROR` dans le fichier `projet/serveur.log` et affiche uniq
 
 ### 8. Pourquoi `grep error` n'affiche rien ?
 
-Parce que `grep` fait la différence entre majuscules et minuscules : dans le fichier, le mot est écrit `ERROR` en majuscules, donc `error` en minuscules ne correspond à aucune ligne
+Parce que `grep` fait la différence entre majuscules et minuscules : dans le fichier, le mot est écrit `ERROR` en majuscules, donc `error` en minuscules ne correspond à aucune ligne. Pour ignorer la casse, on utilise `grep -i error projet/serveur.log`.
+
+### Droits : 1. Message d'erreur et droit manquant
+
+Message : `bash: ./bonjour.sh: Permission denied`
+Il manque le droit d'exécution (`x`) : le fichier peut être lu et modifié, mais pas lancé comme un programme.
+
+### Droits : 2. Correction et changement
+
+Correction : `chmod +x bonjour.sh`, puis `./bonjour.sh` fonctionne.
+
+Avant : `-rw-r--r--`
+Après : `-rwxr-xr-x`
+
+Ce qui a changé : un `x` (exécution) est apparu dans chacun des trois groupes de droits :
+le propriétaire (`rwx`), le groupe (`r-x`) et les autres (`r-x`).
+Le premier caractère `-` indique que c'est un fichier ordinaire (un dossier aurait un `d`).
